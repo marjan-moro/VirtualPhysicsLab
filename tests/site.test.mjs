@@ -32,24 +32,23 @@ test("the static build has navigable published routes and all local assets", asy
   assert.equal((home.match(/class="experiment-card"/g) ?? []).length, timeline.length);
   assert.match(home, /href="\.\/experiments\/eratosthenes\/"/);
   assert.match(home, /href="\.\/experiments\/galileo\/"/);
-  assert.doesNotMatch(home, /href="\.\/experiments\/hooke\//);
-  for (const { slug, laboratory } of published) {
-    if (!laboratory) continue;
+  assert.match(home, /href="\.\/experiments\/hooke\/"/);
+  assert.doesNotMatch(home, /href="\.\/experiments\/young\//);
+  for (const [index, { slug, laboratory }] of published.entries()) {
     const lesson = await readFile(new URL(`experiments/${slug}/index.html`, dist), "utf8");
+    const navigation = lesson.match(/<nav class="lesson-neighbors"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+    const navigationTargets = [...navigation.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
+    const expectedTargets = [published[index - 1], published[index + 1]]
+      .filter(Boolean).map(({ slug }) => `../../experiments/${slug}/`);
+    assert.deepEqual(navigationTargets, expectedTargets, slug);
+    if (!laboratory) continue;
     const { load, stylesheet } = laboratories[laboratory];
     assert.match(lesson, /id="virtual-lab"/);
     assert.ok(lesson.includes(`data-laboratory="${laboratory}"`));
     assert.ok(lesson.includes('href="../../assets/lab.css"'));
-    if (stylesheet) assert.ok(lesson.includes(`href="../../assets/${stylesheet}"`));
+    for (const { stylesheet: file } of Object.values(laboratories)) {
+      if (file) assert.equal(lesson.includes(`href="../../assets/${file}"`), file === stylesheet, slug);
+    }
     assert.equal(typeof (await load()).mountLab, "function");
   }
-  const archimedes = await readFile(new URL("experiments/archimedes/index.html", dist), "utf8");
-  const eratosthenes = await readFile(new URL("experiments/eratosthenes/index.html", dist), "utf8");
-  const galileo = await readFile(new URL("experiments/galileo/index.html", dist), "utf8");
-  assert.match(archimedes, /href="\.\.\/\.\.\/experiments\/eratosthenes\/"/);
-  assert.match(eratosthenes, /href="\.\.\/\.\.\/experiments\/archimedes\/"/);
-  assert.match(eratosthenes, /href="\.\.\/\.\.\/experiments\/galileo\/"/);
-  assert.match(galileo, /href="\.\.\/\.\.\/experiments\/eratosthenes\/"/);
-  assert.doesNotMatch(archimedes, /eratosthenes-lab\.css/);
-  assert.doesNotMatch(eratosthenes, /galileo-lab\.css/);
 });

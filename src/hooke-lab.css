@@ -1,0 +1,77 @@
+.hooke-lab {
+  --hooke-applied: light-dark(#923d24, #ffa78e);
+  --hooke-restoring: light-dark(#0a685e, #9ce6cc);
+}
+
+.hooke-diagram {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.hooke-diagram :is(.hooke-ground, .hooke-zero-line, .hooke-clamp, .hooke-coil) {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.hooke-ground {
+  stroke: var(--muted);
+}
+
+.hooke-clamp,
+.hooke-coil {
+  stroke: var(--ink);
+}
+
+.hooke-zero-line {
+  stroke: var(--muted);
+  stroke-dasharray: 4 4;
+  opacity: .85;
+}
+
+.hooke-junction {
+  fill: var(--accent);
+  stroke: var(--surface);
+}
+
+.hooke-force-label,
+.hooke-spring-label {
+  font-weight: 700;
+}
+
+.hooke-spring-label,
+.hooke-neutral {
+  fill: var(--muted);
+}
+
+.hooke-applied {
+  fill: none;
+  stroke: var(--hooke-applied);
+  stroke-width: 2.7;
+}
+
+.hooke-applied-tip,
+.hooke-force-label-applied {
+  fill: var(--hooke-applied);
+}
+
+.hooke-restoring {
+  fill: none;
+  stroke: var(--hooke-restoring);
+  stroke-width: 2.7;
+}
+
+.hooke-restoring-tip,
+.hooke-force-label-restoring {
+  fill: var(--hooke-restoring);
+}
+
+.hooke-measurement-key span {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+@container (max-width: 500px) {
+  .hooke-lab .hooke-diagram text {
+    font-size: 16px;
+  }
+}

@@ -47,10 +47,17 @@ export function drawPlot(plot, chosen, containerWidth) {
   const right = width - 25;
   const top = 26;
   const bottom = 238;
-  const xMin = Math.min(...plot.points.map(({ x }) => x), plot.current?.x ?? Infinity);
-  const xMax = Math.max(...plot.points.map(({ x }) => x), plot.current?.x ?? -Infinity);
-  const yMin = Math.min(0, ...plot.points.map(({ y }) => y), plot.current?.y ?? Infinity);
-  const yMax = Math.max(0, ...plot.points.map(({ y }) => y), plot.current?.y ?? -Infinity);
+  const measurements = plot.measurements ?? [];
+  let xMin = plot.current?.x ?? Infinity;
+  let xMax = plot.current?.x ?? -Infinity;
+  let yMin = Math.min(0, plot.current?.y ?? 0);
+  let yMax = Math.max(0, plot.current?.y ?? 0);
+  for (const { x, y } of [...plot.points, ...measurements]) {
+    xMin = Math.min(xMin, x);
+    xMax = Math.max(xMax, x);
+    yMin = Math.min(yMin, y);
+    yMax = Math.max(yMax, y);
+  }
   const scaleX = (x) => left + (x - xMin) * (right - left) / (xMax - xMin || 1);
   const scaleY = (y) => bottom - (y - yMin) * (bottom - top) / (yMax - yMin || 1);
   const line = plot.points.map(({ x, y }) => `${scaleX(x)},${scaleY(y)}`).join(' ');
@@ -69,14 +76,19 @@ export function drawPlot(plot, chosen, containerWidth) {
     ? `<rect class="lab-chart-current" x="-4" y="-4" width="8" height="8"
         transform="translate(${scaleX(plot.current.x)} ${scaleY(plot.current.y)}) rotate(45)"/>`
     : '';
+  const observations = measurements.map(({ x, y }) =>
+    `<circle class="lab-chart-measurement" cx="${scaleX(x)}" cy="${scaleY(y)}" r="5"/>`,
+  ).join('');
+  const observationNote = measurements.length ? ' Outlined circles mark recorded measurements.' : '';
   return `<svg width="${width}" viewBox="0 0 ${width} 299" role="img" aria-labelledby="lab-chart-title lab-chart-desc">
     <title id="lab-chart-title">${plot.title}</title>
-    <desc id="lab-chart-desc">${plot.note} Use Read plot value to inspect points on the curve.</desc>
+    <desc id="lab-chart-desc">${plot.note}${observationNote} Use Read plot value to inspect points on the curve.</desc>
     ${grid}
     <path d="M${left},${top}V${bottom}H${right}" class="lab-chart-axes"/>
     <text x="${(left + right) / 2}" y="288" text-anchor="middle" class="lab-axis-label">${plot.xLabel}</text>
     <text transform="translate(15 ${(top + bottom) / 2}) rotate(-90)" text-anchor="middle" class="lab-axis-label">${plot.yLabel}</text>
     <polyline points="${line}" class="lab-chart-line"/>
+    ${observations}
     ${current}
     <circle class="lab-chart-sample" cx="${scaleX(chosen.x)}" cy="${scaleY(chosen.y)}" r="5"/>
   </svg>`;
