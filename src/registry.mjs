@@ -46,6 +46,7 @@ export const contentLoaders = {
   eratosthenes: () => import("./eratosthenes-content.mjs"),
   galileo: () => import("./galileo-content.mjs"),
   hooke: () => import("./hooke-content.mjs"),
+  young: () => import("./young-content.mjs"),
 };
 
 export const laboratories = {
@@ -61,6 +62,10 @@ export const laboratories = {
   hooke: {
     load: () => import("./hooke-lab.mjs"),
     stylesheet: "hooke-lab.css",
+  },
+  young: {
+    load: () => import("./young-lab.mjs"),
+    stylesheet: "young-lab.css",
   },
 };
 

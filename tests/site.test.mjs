@@ -30,10 +30,9 @@ test("the static build has navigable published routes and all local assets", asy
   }
   const home = await readFile(pages[0], "utf8");
   assert.equal((home.match(/class="experiment-card"/g) ?? []).length, timeline.length);
-  assert.match(home, /href="\.\/experiments\/eratosthenes\/"/);
-  assert.match(home, /href="\.\/experiments\/galileo\/"/);
-  assert.match(home, /href="\.\/experiments\/hooke\/"/);
-  assert.doesNotMatch(home, /href="\.\/experiments\/young\//);
+  for (const { slug, status } of timeline) {
+    assert.equal(home.includes(`href="./experiments/${slug}/"`), status === "published", slug);
+  }
   for (const [index, { slug, laboratory }] of published.entries()) {
     const lesson = await readFile(new URL(`experiments/${slug}/index.html`, dist), "utf8");
     const navigation = lesson.match(/<nav class="lesson-neighbors"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";

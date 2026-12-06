@@ -1,6 +1,6 @@
 # Physics Through Time
 
-Physics Through Time is a historical physics timeline and browser-based virtual laboratory. Browse milestones by era, scientific category, difficulty, and lab availability. The published labs cover static buoyancy, estimating Earth’s circumference from shadows, inclined-plane motion, and spring elasticity.
+Physics Through Time is a historical physics timeline and browser-based virtual laboratory. Browse milestones by era, scientific category, difficulty, and lab availability. The published labs cover static buoyancy, estimating Earth’s circumference from shadows, inclined-plane motion, spring elasticity, and optical interference.
 
 ## Develop
 
@@ -12,7 +12,7 @@ npm run build
 npm run dev
 ```
 
-Open `http://localhost:3000/` for the timeline. The lab routes are `/experiments/archimedes/#virtual-lab`, `/experiments/eratosthenes/#virtual-lab`, `/experiments/galileo/#virtual-lab`, and `/experiments/hooke/#virtual-lab`. Run `npm run build` after edits while the preview server is running, then reload the page.
+Open `http://localhost:3000/` for the timeline. The lab routes follow `/experiments/<slug>/#virtual-lab`, with slugs `archimedes`, `eratosthenes`, `galileo`, `hooke`, and `young`. Run `npm run build` after edits while the preview server is running, then reload the page.
 
 ## Host or link from a website
 
@@ -58,6 +58,9 @@ If the host permits framing, use the same URL with a descriptive iframe title an
 | `src/hooke-content.mjs` | Sourced account of Hooke’s experiments, force balance, and linear elasticity |
 | `src/hooke.mjs` | Signed static equilibrium, spring configurations, and analytical plots |
 | `src/hooke-lab.mjs`, `src/hooke-lab.css` | Spring visualizations, measurement overlays, controls, and trials |
+| `src/young-content.mjs` | Sourced account of Young’s experiments and the modern two-slit model |
+| `src/young.mjs` | Fraunhofer intensity, fringe geometry, and screen sampling in SI units |
+| `src/young-lab.mjs`, `src/young-lab.css` | Optical fringe visualization, screen probe, measurement data, and challenges |
 | `src/fixed-step-clock.mjs` | Fixed physics ticks independent of render-frame pacing |
 | `src/lab-tools.mjs` | Shared plot rendering, cursor sampling, and CSV export |
 | `tests/` | Registry, physics, and integration checks |
@@ -66,10 +69,11 @@ The site builds published lessons into shareable directories. Planned experiment
 
 ## Current scope
 
-- Archimedes, Eratosthenes, Galileo, and Hooke have published lessons and laboratories. The other 70 catalog entries are planned milestones.
+- Archimedes, Eratosthenes, Galileo, Hooke, and Young have published lessons and laboratories. The other 69 catalog entries are planned milestones.
 - The Archimedes model solves static vertical force balance for a rigid upright cuboid in a stationary, uniform-density liquid with constant gravity and a fixed free surface. The lesson documents the geometry, sign conventions, and a worked analytical check.
 - Dynamic buoyancy, drag, rotation, additional geometries, and finite-tank effects remain future stages.
 - The Eratosthenes lab models a spherical Earth, two sites on a shared meridian, and parallel sunlight at local solar noon. The lesson discusses how this idealization differs from the ancient accounts.
 - The Galileo lab compares an ideal uniform sphere rolling without slipping with a frictionless slider, both released from rest. A fixed 1/120 s physics step drives playback regardless of frame rate. The model assumes constant gravity and incline angle and ends the calculation at the marked finish.
 - The Hooke lab compares a single spring with two in series or parallel under prescribed force or displacement. It models ideal static linear springs over a bounded range in tension and compression. Material yield, buckling, coil contact, and dynamics are outside the model.
-- All four labs keep measurements in the current page session and support CSV export. Young’s double slit and Newton’s prism are the next laboratory priorities.
+- The Young lab models two identical slits under coherent monochromatic illumination and plots far-field intensity relative to the center. It shows how slit width shapes the diffraction envelope and flags settings where the far-field approximation is weak.
+- All five labs keep measurements in the current page session and support CSV export. Newton’s prism and the Cavendish experiment are the next laboratory priorities.

@@ -1,0 +1,47 @@
+.young-screen-svg {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.young-fringe-band,
+.young-screen-ticks {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.young-probe-border,
+.young-probe-marker {
+  fill: none;
+}
+
+.young-probe-border {
+  stroke: #111;
+  stroke-width: 4;
+}
+
+.young-probe-marker {
+  stroke: #fff;
+  stroke-width: 1.7;
+}
+
+.young-axis-label {
+  fill: var(--muted);
+}
+
+.young-model-note {
+  margin-top: .55rem;
+}
+
+.young-model-note[data-warning="true"] {
+  color: var(--lab-error-color);
+}
+
+.young-plot-reading {
+  margin-top: .55rem;
+}
+
+@container (max-width: 500px) {
+  .young-lab .young-screen-svg text {
+    font-size: 17px;
+  }
+}
