@@ -1,6 +1,6 @@
 # Physics Through Time
 
-Physics Through Time is a historical physics timeline and browser-based virtual laboratory. Browse milestones by era, scientific category, difficulty, and lab availability. The published labs cover static buoyancy, estimating Earth’s circumference from shadows, inclined-plane motion, spring elasticity, and optical interference.
+Physics Through Time is a historical physics timeline and browser-based virtual laboratory. Browse milestones by era, scientific category, difficulty, and lab availability. The published labs cover static buoyancy, estimating Earth’s circumference from shadows, pinhole imaging, inclined-plane motion, spring elasticity, and optical interference.
 
 ## Develop
 
@@ -12,7 +12,7 @@ npm run build
 npm run dev
 ```
 
-Open `http://localhost:3000/` for the timeline. The lab routes follow `/experiments/<slug>/#virtual-lab`, with slugs `archimedes`, `eratosthenes`, `galileo`, `hooke`, and `young`. Run `npm run build` after edits while the preview server is running, then reload the page.
+Open `http://localhost:3000/` for the timeline. The lab routes follow `/experiments/<slug>/#virtual-lab`, with slugs `archimedes`, `eratosthenes`, `ibn-al-haytham`, `galileo`, `hooke`, and `young`. Run `npm run build` after edits while the preview server is running, then reload the page.
 
 ## Host or link from a website
 
@@ -52,6 +52,9 @@ If the host permits framing, use the same URL with a descriptive iframe title an
 | `src/eratosthenes-content.mjs` | Sourced chapter on historical accounts, geometry, and assumptions |
 | `src/eratosthenes.mjs` | Forward shadow prediction and inverse geometry in SI units |
 | `src/eratosthenes-lab.mjs`, `src/eratosthenes-lab.css` | Shadow measurement controls and diagrams |
+| `src/ibn-al-haytham-content.mjs` | Sourced account of light propagation and the dark-room experiments |
+| `src/ibn-al-haytham.mjs` | Geometric ray paths, image magnification, and finite-aperture footprints |
+| `src/ibn-al-haytham-lab.mjs`, `src/ibn-al-haytham-lab.css` | Pinhole experiment controls, ray diagram, and measurements |
 | `src/galileo-content.mjs` | Sourced account of the inclined plane and the kinematic and rolling models |
 | `src/galileo.mjs` | Incline dynamics, analytic solution, finish event, energy and plot data |
 | `src/galileo-lab.mjs`, `src/galileo-lab.css` | Incline visualization, playback, controls, and trial measurements |
@@ -69,11 +72,12 @@ The site builds published lessons into shareable directories. Planned experiment
 
 ## Current scope
 
-- Archimedes, Eratosthenes, Galileo, Hooke, and Young have published lessons and laboratories. The other 69 catalog entries are planned milestones.
+- Archimedes, Eratosthenes, Ibn al-Haytham, Galileo, Hooke, and Young have published lessons and laboratories. The other 68 catalog entries are planned milestones.
 - The Archimedes model solves static vertical force balance for a rigid upright cuboid in a stationary, uniform-density liquid with constant gravity and a fixed free surface. The lesson documents the geometry, sign conventions, and a worked analytical check.
 - Dynamic buoyancy, drag, rotation, additional geometries, and finite-tank effects remain future stages.
 - The Eratosthenes lab models a spherical Earth, two sites on a shared meridian, and parallel sunlight at local solar noon. The lesson discusses how this idealization differs from the ancient accounts.
+- The Ibn al-Haytham lab uses straight rays from independently switchable point sources through a thin aperture. It models image inversion, magnification, and geometric blur. Wave diffraction and image brightness are outside the model.
 - The Galileo lab compares an ideal uniform sphere rolling without slipping with a frictionless slider, both released from rest. A fixed 1/120 s physics step drives playback regardless of frame rate. The model assumes constant gravity and incline angle and ends the calculation at the marked finish.
 - The Hooke lab compares a single spring with two in series or parallel under prescribed force or displacement. It models ideal static linear springs over a bounded range in tension and compression. Material yield, buckling, coil contact, and dynamics are outside the model.
 - The Young lab models two identical slits under coherent monochromatic illumination and plots far-field intensity relative to the center. It shows how slit width shapes the diffraction envelope and flags settings where the far-field approximation is weak.
-- All five labs keep measurements in the current page session and support CSV export. Newton’s prism and the Cavendish experiment are the next laboratory priorities.
+- All six labs keep measurements in the current page session and support CSV export. Newton’s prism and the Cavendish experiment are the next laboratory priorities.

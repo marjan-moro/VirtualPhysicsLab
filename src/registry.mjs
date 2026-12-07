@@ -44,6 +44,7 @@ export const kinds = {
 export const contentLoaders = {
   archimedes: () => import("./archimedes-content.mjs"),
   eratosthenes: () => import("./eratosthenes-content.mjs"),
+  "ibn-al-haytham": () => import("./ibn-al-haytham-content.mjs"),
   galileo: () => import("./galileo-content.mjs"),
   hooke: () => import("./hooke-content.mjs"),
   young: () => import("./young-content.mjs"),
@@ -54,6 +55,10 @@ export const laboratories = {
   eratosthenes: {
     load: () => import("./eratosthenes-lab.mjs"),
     stylesheet: "eratosthenes-lab.css",
+  },
+  "ibn-al-haytham": {
+    load: () => import("./ibn-al-haytham-lab.mjs"),
+    stylesheet: "ibn-al-haytham-lab.css",
   },
   galileo: {
     load: () => import("./galileo-lab.mjs"),
